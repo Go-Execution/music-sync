@@ -131,7 +131,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
       'Curated selections from the wider catalog, assembled for independent film pitches and supervisor briefs — organized by mood and scene, with stems and mixes available on request.',
     mediaType: 'image',
     mediaSrc:
-      'https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1000&q=80',
+      'https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=1000&q=80',
     listenLabel: 'Listen — Film / TV / Score',
     listenUrl: DISCO_LINKS.filmTvScore,
     requestLabel: 'Request a sampler →',
