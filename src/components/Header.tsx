@@ -1,29 +1,33 @@
 import { useEffect, useState } from 'react';
-import { Menu, X, Sparkles } from 'lucide-react';
+import { Menu, X, Volume2, Pause } from 'lucide-react';
 import { scrollToSection } from '@/lib/utils';
-import { audioEngine } from '@/lib/audioEngine';
-import { LiveEqualizer } from './Waveform';
 import BrandLogo from './BrandLogo';
 
 const NAV_ITEMS = [
-  { label: 'Repertoire', id: 'catalog' },
-  { label: 'EPKs & Pitch', id: 'executive-pitch' },
-  { label: 'Placements', id: 'showcase' },
-  { label: 'One-Stop Model', id: 'services' },
-  { label: 'Licensing Desk', id: 'contact' },
+  { label: 'About', id: 'about' },
+  { label: 'Services', id: 'services' },
+  { label: 'Catalog', id: 'catalog' },
+  { label: 'Artists', id: 'artists' },
+  { label: 'Sync', id: 'supervisors' },
+  { label: 'Projects', id: 'projects' },
+  { label: 'Contact', id: 'contact' },
 ];
 
-export default function Header() {
+type HeaderProps = {
+  isPlayingMusic: boolean;
+  onToggleMusic: () => void;
+};
+
+export default function Header({ isPlayingMusic, onToggleMusic }: HeaderProps) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [isAudioPlaying, setIsAudioPlaying] = useState(false);
 
   useEffect(() => {
     let ticking = false;
     const handleScroll = () => {
       if (!ticking) {
         window.requestAnimationFrame(() => {
-          const scrolled = window.scrollY > 20;
+          const scrolled = window.scrollY > 24;
           setIsScrolled((prev) => (prev !== scrolled ? scrolled : prev));
           ticking = false;
         });
@@ -35,13 +39,6 @@ export default function Header() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  useEffect(() => {
-    const unsub = audioEngine.subscribeTrack((_, playing) => {
-      setIsAudioPlaying(playing);
-    });
-    return unsub;
-  }, []);
-
   const handleNavClick = (id: string) => {
     setMobileMenuOpen(false);
     scrollToSection(id);
@@ -49,13 +46,13 @@ export default function Header() {
 
   return (
     <header
-      className={`sticky top-0 left-0 right-0 z-40 transition-colors duration-200 will-change-transform ${
+      className={`sticky top-0 left-0 right-0 z-50 transition-all duration-200 ${
         isScrolled
-          ? 'glass-header py-2 sm:py-2.5 shadow-2xl'
-          : 'bg-[#07080B]/80 backdrop-blur-md py-2.5 sm:py-3 border-b border-white/5'
+          ? 'glass-nav-dark py-2 shadow-xl'
+          : 'bg-[#171411]/95 backdrop-blur-md py-2.5 border-b border-white/10'
       }`}
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-8">
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Animated Brand Logo */}
         <button
           onClick={() => handleNavClick('hero')}
@@ -66,40 +63,44 @@ export default function Header() {
         </button>
 
         {/* Desktop Navigation */}
-        <nav className="hidden items-center gap-8 lg:flex" aria-label="Main navigation">
+        <nav className="hidden items-center gap-6 lg:flex" aria-label="Main navigation">
           {NAV_ITEMS.map((item) => (
             <button
               key={item.id}
               onClick={() => handleNavClick(item.id)}
-              className="font-display text-sm font-medium text-[#A4A9B5] transition-colors hover:text-white"
+              className="text-sm font-medium text-white/80 transition-colors hover:text-[#E4A83A]"
             >
               {item.label}
             </button>
           ))}
         </nav>
 
-        {/* Right Action Buttons */}
-        <div className="flex items-center gap-2 sm:gap-3 flex-shrink-0">
-          {isAudioPlaying && (
-            <div className="hidden md:flex items-center gap-2 rounded-full border border-[#FF2E4D]/30 bg-[#FF2E4D]/10 px-3 py-1 text-[#FF2E4D]">
-              <LiveEqualizer active={true} barCount={5} />
-              <span className="text-[10px] font-mono font-bold uppercase tracking-wider">AUDITIONING</span>
-            </div>
-          )}
+        {/* Right Action Controls */}
+        <div className="flex items-center gap-2.5 flex-shrink-0">
+          <button
+            onClick={onToggleMusic}
+            className={`hidden sm:inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold transition-all ${
+              isPlayingMusic
+                ? 'bg-[#E4A83A] text-[#171411] shadow-md shadow-[#E4A83A]/30'
+                : 'border border-[#E4A83A]/50 bg-[#E4A83A]/15 text-[#F6C86E] hover:bg-[#E4A83A] hover:text-[#171411]'
+            }`}
+            aria-label={isPlayingMusic ? 'Pause music' : 'Play Move To California'}
+          >
+            {isPlayingMusic ? <Pause className="h-3.5 w-3.5" /> : <Volume2 className="h-3.5 w-3.5" />}
+            <span>{isPlayingMusic ? 'Playing' : 'Listen'}</span>
+          </button>
 
-          {/* License Music Button: Visible on tablet/desktop, cleanly integrated on mobile */}
           <button
             onClick={() => handleNavClick('contact')}
-            className="hidden sm:flex items-center gap-1.5 rounded-xl bg-[#FF2E4D] px-4 py-2 sm:px-5 sm:py-2.5 font-display text-xs font-bold uppercase tracking-wider text-white shadow-md shadow-[#FF2E4D]/25 transition-transform hover:scale-[1.02] active:scale-95 whitespace-nowrap"
+            className="hidden md:inline-flex items-center rounded-lg bg-[#E4A83A] px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#171411] shadow-md transition-all hover:bg-[#f0b94f] active:scale-95"
           >
-            <Sparkles className="h-3.5 w-3.5" />
-            <span>License Music</span>
+            Start a Brief
           </button>
 
           {/* Mobile Hamburger */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-white lg:hidden transition-colors hover:bg-white/10"
+            className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-white lg:hidden transition-colors hover:bg-white/15"
             aria-label="Toggle navigation menu"
           >
             {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -109,25 +110,34 @@ export default function Header() {
 
       {/* Mobile Drawer Menu */}
       {mobileMenuOpen && (
-        <div className="border-b border-white/10 bg-[#07080B]/98 px-5 py-6 backdrop-blur-2xl lg:hidden">
-          <div className="flex flex-col gap-2">
+        <div className="border-t border-white/10 bg-[#171411]/98 px-5 py-5 backdrop-blur-2xl lg:hidden">
+          <div className="flex flex-col gap-1.5">
             {NAV_ITEMS.map((item) => (
               <button
                 key={item.id}
                 onClick={() => handleNavClick(item.id)}
-                className="rounded-xl px-3 py-2.5 text-left font-display text-base font-semibold text-white/90 hover:bg-white/5 hover:text-[#FF2E4D] transition-colors"
+                className="rounded-lg px-3 py-2.5 text-left text-base font-medium text-white/90 hover:bg-white/10 hover:text-[#E4A83A] transition-colors"
               >
                 {item.label}
               </button>
             ))}
 
-            <div className="mt-3 pt-3 border-t border-white/10">
+            <div className="mt-3 pt-3 border-t border-white/10 flex flex-col gap-2">
+              <button
+                onClick={() => {
+                  onToggleMusic();
+                  setMobileMenuOpen(false);
+                }}
+                className="w-full flex items-center justify-center gap-2 rounded-lg border border-[#E4A83A]/50 bg-[#E4A83A]/15 py-2.5 text-xs font-bold text-[#F6C86E]"
+              >
+                {isPlayingMusic ? <Pause className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
+                <span>{isPlayingMusic ? 'Pause — "Move To California"' : 'Tap for music — "Move To California"'}</span>
+              </button>
               <button
                 onClick={() => handleNavClick('contact')}
-                className="w-full flex items-center justify-center gap-2 rounded-xl bg-[#FF2E4D] py-3.5 font-display text-xs font-bold uppercase tracking-wider text-white shadow-lg shadow-[#FF2E4D]/25"
+                className="w-full rounded-lg bg-[#E4A83A] py-3 text-xs font-bold uppercase tracking-wider text-[#171411]"
               >
-                <Sparkles className="h-4 w-4" />
-                <span>Request Sync License</span>
+                Build Your Licensing Brief
               </button>
             </div>
           </div>

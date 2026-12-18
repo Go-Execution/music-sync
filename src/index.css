@@ -6,24 +6,22 @@
   html {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    color-scheme: dark;
     text-rendering: optimizeLegibility;
     scroll-behavior: smooth;
   }
 
   body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    background-color: #07080B;
-    color: #8E95A5;
+    background-color: #87CBF8;
+    color: #1A1714;
     overflow-x: hidden;
   }
 
-  h1, h2, h3, h4, h5, h6 {
-    font-family: 'Syne', 'Space Grotesk', sans-serif;
+  h1, h2, h3 {
+    font-family: 'Playfair Display', Georgia, serif;
     letter-spacing: -0.02em;
   }
 
-  /* GPU acceleration helper */
   .transform-gpu {
     transform: translate3d(0, 0, 0);
     backface-visibility: hidden;
@@ -32,95 +30,37 @@
 }
 
 @layer utilities {
-  .font-display {
-    font-family: 'Syne', sans-serif;
+  .font-serif-editorial {
+    font-family: 'Playfair Display', Georgia, serif;
   }
 
-  .font-heading {
-    font-family: 'Space Grotesk', sans-serif;
-  }
-
-  .font-mono {
-    font-family: 'JetBrains Mono', monospace;
-  }
-
-  /* High-performance header with hardware compositing */
-  .glass-header {
-    background: rgba(7, 8, 11, 0.88);
+  .glass-nav-dark {
+    background: rgba(20, 17, 14, 0.88);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    transform: translateZ(0);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   }
 
-  .text-gradient-red {
-    background: linear-gradient(135deg, #FF2E4D 0%, #FF6B82 50%, #FFA8B5 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+  .bg-sky-section {
+    background: linear-gradient(180deg, #87CBF8 0%, #7BC4F6 100%);
   }
 
-  .text-gradient-gold {
-    background: linear-gradient(135deg, #F59E0B 0%, #FBBF24 50%, #FDE68A 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+  .bg-ice-section {
+    background: linear-gradient(180deg, #E8F5FE 0%, #DFEFFD 100%);
   }
 
-  .text-gradient-cyan {
-    background: linear-gradient(135deg, #06B6D4 0%, #3B82F6 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  /* Realistic vinyl record concentric grooves & light sheen */
-  .vinyl-grooves {
-    background:
-      repeating-radial-gradient(
-        circle at 50% 50%,
-        rgba(255, 255, 255, 0.035) 0px,
-        rgba(0, 0, 0, 0.95) 1.5px,
-        rgba(0, 0, 0, 0.98) 3px,
-        rgba(255, 255, 255, 0.02) 4.5px
-      ),
-      conic-gradient(
-        from 45deg at 50% 50%,
-        rgba(255, 255, 255, 0.12) 0deg,
-        rgba(0, 0, 0, 0.9) 60deg,
-        rgba(255, 255, 255, 0.14) 120deg,
-        rgba(0, 0, 0, 0.9) 180deg,
-        rgba(255, 255, 255, 0.12) 240deg,
-        rgba(0, 0, 0, 0.9) 300deg,
-        rgba(255, 255, 255, 0.14) 360deg
-      );
-  }
-
-  /* Neon pulse aura */
-  .aura-red {
-    box-shadow: 0 0 50px -10px rgba(255, 46, 77, 0.45);
-  }
-
-  .aura-gold {
-    box-shadow: 0 0 50px -10px rgba(245, 158, 11, 0.35);
-  }
-
-  .aura-blue {
-    box-shadow: 0 0 50px -10px rgba(37, 99, 235, 0.35);
+  .bg-espresso {
+    background-color: #171411;
   }
 }
 
-/* Minimal smooth scrollbar */
 ::-webkit-scrollbar {
-  width: 6px;
+  width: 7px;
 }
 ::-webkit-scrollbar-track {
-  background: #07080B;
+  background: #171411;
 }
 ::-webkit-scrollbar-thumb {
-  background: #1C1F2E;
-  border-radius: 9999px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #FF2E4D;
+  background: #E4A83A;
+  border-radius: 999px;
 }

@@ -1,113 +1,182 @@
-import { motion } from 'framer-motion';
-import { Disc3, Check, SlidersHorizontal } from 'lucide-react';
-import { scrollToSection } from '@/lib/utils';
+import { useEffect, useRef } from 'react';
+import { Phone, Mail } from 'lucide-react';
 
 export default function About() {
+  const logoVideoRef = useRef<HTMLVideoElement | null>(null);
+
+  useEffect(() => {
+    const v = logoVideoRef.current;
+    if (!v) return;
+    v.defaultMuted = true;
+    v.muted = true;
+    v.play().catch(() => {});
+  }, []);
+
   return (
-    <section id="about" className="relative bg-[#07080B] py-24 sm:py-32 border-t border-white/5 overflow-hidden">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
-          {/* Visual: Real Studio Photography */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.96 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true, margin: '-100px' }}
-            transition={{ duration: 0.7 }}
-            className="lg:col-span-6 relative"
-          >
-            <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-[#0E1017] shadow-2xl">
-              <div className="aspect-[4/3] w-full overflow-hidden">
-                <img
-                  src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=1200&q=80"
-                  alt="Composer mixing master track on SSL console"
-                  className="h-full w-full object-cover filter brightness-[0.85] contrast-[1.1] transition-transform duration-700 hover:scale-105"
-                />
+    <section id="about" className="bg-sky-section py-16 sm:py-24 text-[#1A1714]">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
+          {/* Left Column: Editorial Story + 2x2 Pillar Cards */}
+          <div className="lg:col-span-7 space-y-6">
+            <div>
+              <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#1A4B7C] block mb-2">
+                ABOUT THE COMPANY
+              </span>
+              <h2 className="font-serif text-3xl sm:text-5xl font-bold text-[#171411] leading-tight">
+                A publisher with a pitcher&apos;s ear
+              </h2>
+            </div>
+
+            <div className="space-y-4 text-sm sm:text-base text-[#23201C] leading-relaxed">
+              <p>
+                Perfect Pitch — Perfect Pitch Foreva Publishing — specializes in creating and
+                licensing original music for film, television, advertising, sports, and destination
+                marketing. <strong className="font-semibold text-[#171411]">We own the masters to all of our recordings</strong>,
+                which allows for flexible and efficient licensing for commercial, promotional, and
+                multimedia uses.
+              </p>
+
+              <p>
+                The catalog has a hometown. Our signature anthem &ldquo;L.A.&rdquo; — an upbeat,
+                high-energy blend of Jazz, Hip-Hop, and cinematic orchestration — captures the
+                spirit, culture, diversity, and global influence of Los Angeles and California.
+                Around it sits a diverse, multi-genre catalog —{' '}
+                <strong className="font-semibold text-[#171411]">
+                  Hip-Hop, Country/Americana, Jazz, Film/TV Scores, and Latin/Spanish-language music
+                </strong>{' '}
+                — all available for sync.
+              </p>
+
+              <p>
+                Whether you are clearing one perfect track for a pivotal scene or looking for a
+                publishing partner for your own songs, the conversation starts the same way: with
+                the music.
+              </p>
+            </div>
+
+            {/* 2x2 Value Pillar Cards */}
+            <div className="grid gap-4 sm:grid-cols-2 pt-2">
+              <div className="rounded-xl bg-white/95 p-5 shadow-sm border border-white/80">
+                <h3 className="font-heading text-sm font-bold text-[#171411]">
+                  We own the masters
+                </h3>
+                <p className="mt-1.5 text-xs sm:text-sm text-[#4A453F] leading-relaxed">
+                  One-stop, flexible licensing — commercial, promotional, and multimedia uses, with
+                  stems and mixes available.
+                </p>
               </div>
 
-              {/* Floating metadata badge */}
-              <div className="absolute bottom-4 left-4 right-4 rounded-2xl border border-white/10 bg-[#07080B]/90 p-4 backdrop-blur-xl">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FF2E4D]/20 text-[#FF2E4D]">
-                      <SlidersHorizontal className="h-5 w-5" />
-                    </div>
-                    <div>
-                      <span className="font-display text-sm font-bold text-white block">
-                        ANALOGUE &amp; HYBRID MASTERING
-                      </span>
-                      <span className="font-mono text-[10px] text-[#8E95A5]">
-                        NEVE • SSL • 2-INCH STUDER TAPE ARCHIVE
-                      </span>
-                    </div>
-                  </div>
-                  <span className="font-mono text-[11px] font-bold text-emerald-400">
-                    HI-RES 96kHz
-                  </span>
+              <div className="rounded-xl bg-white/95 p-5 shadow-sm border border-white/80">
+                <h3 className="font-heading text-sm font-bold text-[#171411]">
+                  Relationship-driven
+                </h3>
+                <p className="mt-1.5 text-xs sm:text-sm text-[#4A453F] leading-relaxed">
+                  Ongoing, personal outreach to independent film and licensing projects — not mass
+                  blasts.
+                </p>
+              </div>
+
+              <div className="rounded-xl bg-white/95 p-5 shadow-sm border border-white/80">
+                <h3 className="font-heading text-sm font-bold text-[#171411]">
+                  Los Angeles at heart
+                </h3>
+                <p className="mt-1.5 text-xs sm:text-sm text-[#4A453F] leading-relaxed">
+                  A signature collection of LA-themed music for city stories, tourism, and brand
+                  campaigns.
+                </p>
+              </div>
+
+              <div className="rounded-xl bg-white/95 p-5 shadow-sm border border-white/80">
+                <h3 className="font-heading text-sm font-bold text-[#171411]">
+                  Family &amp; animation
+                </h3>
+                <p className="mt-1.5 text-xs sm:text-sm text-[#4A453F] leading-relaxed">
+                  Music packages developed for animated co-productions in English and French.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Column: Large Brand Logo Showcase + Founder / Partner Cards */}
+          <div className="lg:col-span-5 space-y-4">
+            {/* White Card with Animated Logo */}
+            <div className="rounded-2xl bg-white p-6 sm:p-8 shadow-md border border-white flex items-center justify-center">
+              <div className="w-full max-w-[300px] aspect-[960/794] overflow-hidden rounded-xl bg-white">
+                <video
+                  ref={logoVideoRef}
+                  src="/logo.mp4?slot=about"
+                  poster="/logo-poster.png"
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  preload="auto"
+                  className="h-full w-full object-contain"
+                />
+              </div>
+            </div>
+
+            {/* Founder & Partner Cards */}
+            <div className="grid gap-3 sm:grid-cols-2">
+              <div className="rounded-xl bg-white/95 p-4 shadow-sm border border-white/80 space-y-2">
+                <div>
+                  <h3 className="font-heading text-sm font-bold text-[#171411]">Ray Tyus</h3>
+                  <p className="text-xs text-[#4A453F] leading-snug mt-1">
+                    Founder / President — Perfect Pitch Foreva Publishing &bull; Artist Development
+                    | Music Licensing
+                  </p>
+                </div>
+                <div className="pt-2 border-t border-[#E5E2DC] space-y-1 text-[11px] font-mono text-[#1A4B7C]">
+                  <a href="tel:7028065405" className="flex items-center gap-1.5 hover:underline">
+                    <Phone className="h-3 w-3" />
+                    <span>+1 (702) 806-5405</span>
+                  </a>
+                  <a
+                    href="mailto:raytyus63@gmail.com"
+                    className="flex items-center gap-1.5 hover:underline truncate"
+                  >
+                    <Mail className="h-3 w-3 flex-shrink-0" />
+                    <span className="truncate">raytyus63@gmail.com</span>
+                  </a>
+                </div>
+              </div>
+
+              <div className="rounded-xl bg-white/95 p-4 shadow-sm border border-white/80 space-y-2">
+                <div>
+                  <h3 className="font-heading text-sm font-bold text-[#171411]">Brence Skinner</h3>
+                  <p className="text-xs text-[#4A453F] leading-snug mt-1">
+                    Co-Founder — Perfect Pitch &bull; Creative Development | Strategic Partnerships
+                  </p>
+                </div>
+                <div className="pt-2 border-t border-[#E5E2DC] space-y-1 text-[11px] font-mono text-[#1A4B7C]">
+                  <a href="tel:4692790335" className="flex items-center gap-1.5 hover:underline">
+                    <Phone className="h-3 w-3" />
+                    <span>+1 (469) 279-0335</span>
+                  </a>
+                  <a
+                    href="mailto:PerfectPitchForeva@gmail.com"
+                    className="flex items-center gap-1.5 hover:underline truncate"
+                  >
+                    <Mail className="h-3 w-3 flex-shrink-0" />
+                    <span className="truncate">PerfectPitchForeva@gmail.com</span>
+                  </a>
                 </div>
               </div>
             </div>
 
-            {/* Accent backdrop glow */}
-            <div className="absolute -bottom-6 -right-6 -z-10 h-64 w-64 rounded-full bg-[#FF2E4D]/10 blur-3xl" />
-          </motion.div>
-
-          {/* Right Column: Editorial story */}
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: '-100px' }}
-            transition={{ duration: 0.7 }}
-            className="lg:col-span-6"
-          >
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 font-mono text-xs uppercase text-[#FF2E4D]">
-              <Disc3 className="h-3.5 w-3.5" />
-              <span>THE REPERTOIRE VISION</span>
-            </div>
-
-            <h2 className="mt-4 font-display text-3xl font-extrabold tracking-tight text-white sm:text-5xl leading-tight">
-              MUSIC WRITTEN FOR THE CUTTING ROOM.
-            </h2>
-
-            <p className="mt-5 text-base text-[#A4A9B5] leading-relaxed">
-              Perfect Pitch Foreva Publishing LLC was founded on a singular conviction: music for media
-              should possess the artistic integrity of a standalone vinyl release, paired with the structural
-              precision required by world-class film editors.
-            </p>
-
-            <p className="mt-4 text-base text-[#A4A9B5] leading-relaxed">
-              Every composition in our 250+ catalog is crafted with dynamics, edit points, stingers,
-              and rhythmic transitions in mind—making cuts feel natural, effortless, and cinematic.
-            </p>
-
-            {/* Key tenets */}
-            <div className="mt-8 grid gap-3 sm:grid-cols-2 font-mono text-xs text-white">
-              <div className="flex items-center gap-2 rounded-xl border border-white/5 bg-[#0E1017] p-3">
-                <Check className="h-4 w-4 text-[#FF2E4D] flex-shrink-0" />
-                <span>Zero Sample Clearance Issues</span>
-              </div>
-              <div className="flex items-center gap-2 rounded-xl border border-white/5 bg-[#0E1017] p-3">
-                <Check className="h-4 w-4 text-[#FF2E4D] flex-shrink-0" />
-                <span>Direct Rights Holder Access</span>
-              </div>
-              <div className="flex items-center gap-2 rounded-xl border border-white/5 bg-[#0E1017] p-3">
-                <Check className="h-4 w-4 text-[#FF2E4D] flex-shrink-0" />
-                <span>Indemnified Synchronization</span>
-              </div>
-              <div className="flex items-center gap-2 rounded-xl border border-white/5 bg-[#0E1017] p-3">
-                <Check className="h-4 w-4 text-[#FF2E4D] flex-shrink-0" />
-                <span>24/7 Global Licensing Support</span>
-              </div>
-            </div>
-
-            <div className="mt-8 flex items-center gap-4">
-              <button
-                onClick={() => scrollToSection('catalog')}
-                className="rounded-xl bg-[#FF2E4D] px-6 py-3 font-display text-xs font-bold uppercase tracking-wider text-white shadow-lg shadow-[#FF2E4D]/25 transition-all hover:bg-[#ff425f]"
+            {/* Production & A&R Desk Pill */}
+            <div className="rounded-xl bg-white/80 px-4 py-3 border border-white/80 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span className="font-semibold text-[#171411]">
+                Dekumpozed — Production &amp; A&amp;R
+              </span>
+              <a
+                href="mailto:dekumpozedfrmnx@gmail.com"
+                className="font-mono text-[11px] text-[#1A4B7C] hover:underline"
               >
-                Browse Our Complete Vault
-              </button>
+                dekumpozedfrmnx@gmail.com
+              </a>
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

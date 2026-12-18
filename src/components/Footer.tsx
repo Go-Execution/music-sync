@@ -1,120 +1,82 @@
-import { ShieldCheck, ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { scrollToSection } from '@/lib/utils';
+import { CONTACT_EMAIL, DISCO_LINKS, DREAMWORKS_PDF_URL } from '@/data/catalogData';
 import BrandLogo from './BrandLogo';
+
+const FOOTER_LINKS = [
+  { label: 'About', id: 'about' },
+  { label: 'Services', id: 'services' },
+  { label: 'Catalog', id: 'catalog' },
+  { label: 'Artists', id: 'artists' },
+  { label: 'Sync', id: 'supervisors' },
+  { label: 'Projects', id: 'projects' },
+  { label: 'Contact', id: 'contact' },
+];
 
 export default function Footer() {
   return (
-    <footer className="relative bg-[#050608] border-t border-white/10 text-[#8E95A5] py-12 sm:py-20 pb-28 sm:pb-24">
-      <div className="mx-auto max-w-7xl px-4 sm:px-8">
-        <div className="grid gap-8 sm:gap-10 md:grid-cols-12 pb-10 sm:pb-12 border-b border-white/5">
-          {/* Brand Column */}
-          <div className="md:col-span-5 space-y-3 sm:space-y-4">
+    <footer className="bg-espresso border-t border-white/10 text-white/75 py-10">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-6">
+        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6 pb-6 border-b border-white/10">
+          {/* Brand Logo & Email */}
+          <div className="flex items-center gap-4">
             <button
               onClick={() => scrollToSection('hero')}
-              className="group inline-flex text-left focus:outline-none"
+              className="group inline-flex text-left focus:outline-none flex-shrink-0"
               aria-label="Perfect Pitch Foreva home"
             >
-              <BrandLogo variant="footer" />
+              <BrandLogo variant="header" />
             </button>
-
-            <p className="text-xs leading-relaxed max-w-sm">
-              Independent music publishing company and sync licensing catalog. Connecting 250+ pre-cleared
-              master recordings with filmmakers, television networks, advertising agencies, and interactive creators worldwide.
-            </p>
-
-            <div className="flex items-center gap-2 font-mono text-xs text-white">
-              <ShieldCheck className="h-4 w-4 text-emerald-400 flex-shrink-0" />
-              <span>100% One-Stop Master &amp; Publishing Rights</span>
-            </div>
-          </div>
-
-          {/* Catalog Genres */}
-          <div className="md:col-span-3 space-y-3">
-            <h4 className="font-mono text-xs uppercase tracking-widest text-white font-semibold">
-              Repertoire Genres
-            </h4>
-            <ul className="space-y-2 text-xs font-mono">
-              <li>
-                <button onClick={() => scrollToSection('catalog')} className="hover:text-white transition-colors">
-                  Cinematic Orchestral &amp; Hybrid
-                </button>
-              </li>
-              <li>
-                <button onClick={() => scrollToSection('catalog')} className="hover:text-white transition-colors">
-                  Gritty &amp; Anthemic Hip-Hop
-                </button>
-              </li>
-              <li>
-                <button onClick={() => scrollToSection('catalog')} className="hover:text-white transition-colors">
-                  Late-Night R&amp;B &amp; Neo-Soul
-                </button>
-              </li>
-              <li>
-                <button onClick={() => scrollToSection('catalog')} className="hover:text-white transition-colors">
-                  Cyberpunk &amp; Modular Synth
-                </button>
-              </li>
-              <li>
-                <button onClick={() => scrollToSection('catalog')} className="hover:text-white transition-colors">
-                  Atmospheric Indie &amp; Acoustic
-                </button>
-              </li>
-            </ul>
-          </div>
-
-          {/* Quick Nav & Supervisor Desk */}
-          <div className="md:col-span-4 space-y-3">
-            <h4 className="font-mono text-xs uppercase tracking-widest text-white font-semibold">
-              Licensing Desk
-            </h4>
-            <div className="rounded-2xl border border-white/5 bg-[#0E1017] p-4 text-xs space-y-2.5 font-mono">
-              <p className="text-white">Direct Supervisor Inquiries:</p>
+            <div className="space-y-0.5 text-xs">
+              <p className="font-semibold text-white">Perfect Pitch Foreva Publishing LLC</p>
               <a
-                href="mailto:licensing@perfectpitchforeva.com"
-                className="text-[#FF2E4D] hover:underline flex items-center gap-1 font-bold"
+                href={`mailto:${CONTACT_EMAIL}`}
+                className="text-[#E4A83A] hover:underline block"
               >
-                licensing@perfectpitchforeva.com <ArrowUpRight className="h-3.5 w-3.5" />
+                {CONTACT_EMAIL}
               </a>
-              <div className="flex items-center gap-3 pt-1 text-[11px] text-[#A4A9B5] border-t border-white/5">
-                <a href="tel:7028065405" className="hover:text-white">
-                  (702) 806-5405
-                </a>
-                <span>•</span>
-                <a href="tel:4692790335" className="hover:text-white">
-                  (469) 279-0335
-                </a>
-              </div>
-              <div className="pt-2 border-t border-white/5 flex flex-wrap gap-2 text-[10px]">
-                <a
-                  href="/Perfect_Pitch_DreamWorks_EPK_Review.pdf"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="rounded-lg bg-white/5 border border-white/10 px-2.5 py-1 text-white hover:bg-white/10 flex items-center gap-1"
-                >
-                  <span>Pitch Deck (PDF)</span>
-                  <ArrowUpRight className="h-3 w-3 text-[#FF2E4D]" />
-                </a>
-                <a
-                  href="https://s.disco.ac/upbmnxvaqszp"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="rounded-lg bg-white/5 border border-white/10 px-2.5 py-1 text-white hover:bg-white/10 flex items-center gap-1"
-                >
-                  <span>DISCO Catalog</span>
-                  <ArrowUpRight className="h-3 w-3 text-[#06B6D4]" />
-                </a>
-              </div>
+              <p className="text-white/55">
+                Ray Tyus (702) 806-5405 &bull; Brence Skinner (469) 279-0335
+              </p>
             </div>
           </div>
+
+          {/* Nav Links */}
+          <nav className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm font-medium">
+            {FOOTER_LINKS.map((link) => (
+              <button
+                key={link.id}
+                onClick={() => scrollToSection(link.id)}
+                className="text-white/75 hover:text-[#E4A83A] transition-colors"
+              >
+                {link.label}
+              </button>
+            ))}
+          </nav>
         </div>
 
-        {/* Bottom Bar */}
-        <div className="pt-6 sm:pt-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-mono text-center sm:text-left">
-          <p>© 2026 Perfect Pitch Foreva Publishing LLC. All rights reserved.</p>
-          <div className="flex items-center gap-4 sm:gap-6 text-[11px] sm:text-xs">
-            <span>Pre-Cleared for Global Media</span>
-            <span>•</span>
-            <span>Indemnified Sync Licensing</span>
+        {/* Bottom Legal & Direct DISCO / PDF Bar */}
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/55">
+          <p>&copy; 2026 Perfect Pitch Foreva Publishing LLC. 100% Human-Made Music. We own our masters.</p>
+          <div className="flex flex-wrap items-center gap-4">
+            <a
+              href={DISCO_LINKS.musicSelection}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-white/80 hover:text-[#E4A83A]"
+            >
+              <span>DISCO Catalog</span>
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
+            <a
+              href={DREAMWORKS_PDF_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-white/80 hover:text-[#E4A83A]"
+            >
+              <span>Sync Pitch Deck (PDF)</span>
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
           </div>
         </div>
       </div>

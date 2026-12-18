@@ -1,67 +1,82 @@
-import { useState, useCallback, useEffect } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import Header from '@/components/Header';
 import Hero from '@/components/Hero';
-import MusicTicker from '@/components/MusicTicker';
-import MusicCatalog from '@/components/MusicCatalog';
-import ExecutivePresentation from '@/components/ExecutivePresentation';
-import Showcase from '@/components/Showcase';
+import About from '@/components/About';
 import Services from '@/components/Services';
+import MusicCatalog from '@/components/MusicCatalog';
+import ArtistEPKs from '@/components/ArtistEPKs';
+import SupervisorsSection from '@/components/SupervisorsSection';
+import ProjectsAndProcess from '@/components/ProjectsAndProcess';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
-import AudioPlayerBar from '@/components/AudioPlayerBar';
-import type { Track } from '@/data/tracks';
-import { audioEngine } from '@/lib/audioEngine';
 
 export default function App() {
-  const [selectedTrack, setSelectedTrack] = useState<Track | null>(null);
-  const [currentTrack, setCurrentTrack] = useState<Track | null>(audioEngine.getState().currentTrack);
-  const [isPlaying, setIsPlaying] = useState<boolean>(audioEngine.getState().isPlaying);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const [isPlayingMusic, setIsPlayingMusic] = useState(false);
+  const [preselectedTrackName, setPreselectedTrackName] = useState('');
 
   useEffect(() => {
-    // Low-frequency listener: Only fires when track or playing status actually changes!
-    const unsub = audioEngine.subscribeTrack((track, playing) => {
-      setCurrentTrack(track);
-      setIsPlaying(playing);
-    });
-    return unsub;
+    const audio = new Audio('/media/move-to-california.mp3');
+    audio.loop = true;
+    audio.preload = 'metadata';
+
+    const onPlay = () => setIsPlayingMusic(true);
+    const onPause = () => setIsPlayingMusic(false);
+    const onEnded = () => setIsPlayingMusic(false);
+
+    audio.addEventListener('play', onPlay);
+    audio.addEventListener('pause', onPause);
+    audio.addEventListener('ended', onEnded);
+    audioRef.current = audio;
+
+    return () => {
+      audio.pause();
+      audio.removeEventListener('play', onPlay);
+      audio.removeEventListener('pause', onPause);
+      audio.removeEventListener('ended', onEnded);
+      audioRef.current = null;
+    };
   }, []);
 
-  const handleRequestLicense = useCallback((track: Track) => {
-    setSelectedTrack(track);
+  const handleToggleMusic = useCallback(() => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    if (audio.paused) {
+      audio.play().catch(() => {});
+    } else {
+      audio.pause();
+    }
+  }, []);
+
+  const handleSelectBriefTrack = useCallback((trackName: string) => {
+    setPreselectedTrackName(trackName);
   }, []);
 
   return (
-    <div className="relative min-h-screen bg-[#07080B] text-[#A4A9B5] overflow-x-hidden selection:bg-[#FF2E4D] selection:text-white">
-      <Header />
+    <div className="relative min-h-screen bg-[#87CBF8] text-[#1A1714] overflow-x-hidden">
+      <Header isPlayingMusic={isPlayingMusic} onToggleMusic={handleToggleMusic} />
       <main>
         <Hero
-          currentPlayingTrack={currentTrack}
-          isPlaying={isPlaying}
-          onRequestLicense={handleRequestLicense}
+          isPlayingMusic={isPlayingMusic}
+          onToggleMusic={handleToggleMusic}
+          onSelectBriefTrack={handleSelectBriefTrack}
         />
-        <MusicTicker />
-        <MusicCatalog
-          onRequestLicense={handleRequestLicense}
-          currentPlayingTrack={currentTrack}
-          isPlaying={isPlaying}
-        />
-        <ExecutivePresentation
-          onRequestLicense={handleRequestLicense}
-          currentPlayingTrack={currentTrack}
-          isPlaying={isPlaying}
-        />
-        <Showcase
-          onRequestLicense={handleRequestLicense}
-          currentPlayingTrack={currentTrack}
-          isPlaying={isPlaying}
-        />
+        <About />
         <Services />
-        <Contact preselectedTrack={selectedTrack} />
+        <MusicCatalog
+          isPlayingMusic={isPlayingMusic}
+          onToggleMusic={handleToggleMusic}
+          onRequestTrack={handleSelectBriefTrack}
+        />
+        <ArtistEPKs onRequestArtist={handleSelectBriefTrack} />
+        <SupervisorsSection
+          isPlayingMusic={isPlayingMusic}
+          onToggleMusic={handleToggleMusic}
+        />
+        <ProjectsAndProcess onSelectBriefTrack={handleSelectBriefTrack} />
+        <Contact preselectedTrackName={preselectedTrackName} />
       </main>
       <Footer />
-
-      {/* Persistent bottom audio player bar */}
-      <AudioPlayerBar onRequestLicense={handleRequestLicense} />
     </div>
   );
 }
