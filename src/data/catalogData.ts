@@ -100,8 +100,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     description:
       'The other side of the same dream — packing up, heading west, and starting over in the sun. A natural fit for coming-of-age stories, road pictures, and relocation and lifestyle brands.',
     mediaType: 'image',
-    mediaSrc:
-      'https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=1000&q=80',
+    mediaSrc: '/media/studio-console.jpg',
     audioLabel: '"Move To California" — Jeremiah a.k.a. Joby (DG Rough Mix)',
     audioSrc: '/media/move-to-california.mp3',
     listenLabel: 'Listen — Multi-Genre Catalog',

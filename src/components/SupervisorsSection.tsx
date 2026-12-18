@@ -48,8 +48,8 @@ export default function SupervisorsSection({
           <div className="lg:col-span-6">
             <div className="relative overflow-hidden rounded-2xl border border-white/15 bg-black shadow-2xl">
               <img
-                src="https://images.unsplash.com/photo-1579566346927-c68383817a25?auto=format&fit=crop&w=1200&q=80"
-                alt="Film crew on production set"
+                src="/media/studio-producer.jpg"
+                alt="Music producer at studio mixing console"
                 loading="lazy"
                 className="aspect-[16/10] w-full object-cover"
               />
