@@ -122,9 +122,26 @@
   animation-iteration-count: infinite;
 }
 
+@keyframes logoTextSway {
+  0%, 100% {
+    transform: translate3d(0px, 0, 0);
+  }
+  50% {
+    transform: translate3d(10px, 0, 0);
+  }
+}
+
+.logo-text-sway {
+  display: flex;
+  flex-direction: column;
+  will-change: transform;
+  animation: logoTextSway 3.4s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .floating-music-note,
-  .logo-text-luminous {
+  .logo-text-luminous,
+  .logo-text-sway {
     animation: none !important;
   }
 }

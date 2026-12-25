@@ -33,7 +33,7 @@ export default function BrandLogo({
       </span>
 
       {showText ? (
-        <span className="flex flex-col leading-tight">
+        <span className="logo-text-sway leading-tight pr-2.5">
           <span className="font-serif text-lg sm:text-xl font-bold tracking-tight logo-text-luminous">
             {variant === 'header' ? 'Perfect Pitch Foreva' : 'Perfect Pitch'}
           </span>
