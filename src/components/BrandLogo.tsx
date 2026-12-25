@@ -1,107 +1,51 @@
-import { useCallback, useEffect, useRef } from 'react';
+import AutoPlayVideo from './AutoPlayVideo';
 
 type BrandLogoProps = {
   variant?: 'header' | 'footer';
+  showText?: boolean;
   className?: string;
 };
 
 /**
- * Animated video brand logo scaled cleanly across header and footer with reliable
- * React 18 muted autoplay and a subtle rotating studio light rim.
+ * Clean square animated video brand lockup paired with luminous animated
+ * "Perfect Pitch Foreva" editorial text — matching the reference screen recording.
  */
-export default function BrandLogo({ variant = 'header', className = '' }: BrandLogoProps) {
-  const videoRef = useRef<HTMLVideoElement | null>(null);
-
-  const tryPlay = useCallback((video: HTMLVideoElement | null) => {
-    if (!video) return;
-
-    // Set DOM attributes explicitly because React 18 omits the HTML `muted` attribute.
-    video.defaultMuted = true;
-    video.muted = true;
-    video.playsInline = true;
-    video.setAttribute('muted', '');
-    video.setAttribute('playsinline', '');
-    video.setAttribute('webkit-playsinline', '');
-
-    if (video.paused) {
-      video.play().catch(() => {
-        // Gesture/visibility listeners below retry if browser policy defers autoplay.
-      });
-    }
-  }, []);
-
-  const setVideoRef = useCallback(
-    (node: HTMLVideoElement | null) => {
-      videoRef.current = node;
-      tryPlay(node);
-    },
-    [tryPlay]
-  );
-
-  useEffect(() => {
-    const resumeIfPaused = () => {
-      const video = videoRef.current;
-      if (!video) return;
-      tryPlay(video);
-      if (!video.paused) {
-        window.removeEventListener('pointerdown', resumeIfPaused);
-      }
-    };
-
-    const handleVisibility = () => {
-      if (document.visibilityState === 'visible') {
-        tryPlay(videoRef.current);
-      }
-    };
-
-    window.addEventListener('pointerdown', resumeIfPaused, { passive: true });
-    document.addEventListener('visibilitychange', handleVisibility);
-    return () => {
-      window.removeEventListener('pointerdown', resumeIfPaused);
-      document.removeEventListener('visibilitychange', handleVisibility);
-    };
-  }, [tryPlay]);
-
-  const frameClasses =
+export default function BrandLogo({
+  variant = 'header',
+  showText = true,
+  className = '',
+}: BrandLogoProps) {
+  const tileClasses =
     variant === 'header'
-      ? 'h-[58px] sm:h-[68px] md:h-[78px] rounded-xl sm:rounded-2xl shadow-[0_6px_26px_rgba(255,46,77,0.28)] group-hover:scale-[1.03] group-hover:shadow-[0_8px_32px_rgba(255,46,77,0.4)]'
-      : 'h-28 sm:h-32 rounded-2xl shadow-[0_10px_32px_rgba(255,46,77,0.24)] group-hover:scale-[1.02] group-hover:shadow-[0_12px_38px_rgba(255,46,77,0.35)]';
-
-  const innerRadius =
-    variant === 'header' ? 'rounded-[10.5px] sm:rounded-[14.5px]' : 'rounded-[14.5px]';
+      ? 'h-12 w-12 sm:h-14 sm:w-14 rounded-xl p-1 shadow-[0_4px_18px_rgba(0,0,0,0.28)] ring-1 ring-white/25 group-hover:scale-[1.04]'
+      : 'h-12 w-12 sm:h-14 sm:w-14 rounded-xl p-1 shadow-md ring-1 ring-white/20 group-hover:scale-[1.03]';
 
   return (
-    <span className={`inline-flex items-center ${className}`}>
+    <span className={`inline-flex items-center gap-3 select-none ${className}`}>
       <span
-        className={`relative block aspect-[960/794] overflow-hidden p-[1.5px] select-none pointer-events-none transition-all duration-300 ${frameClasses}`}
+        className={`relative block flex-shrink-0 overflow-hidden bg-white transition-transform duration-300 ${tileClasses}`}
       >
-        <span
-          aria-hidden="true"
-          className="absolute inset-[-60%] animate-spin-slow will-change-transform"
-          style={{
-            background:
-              'conic-gradient(from 0deg, rgba(255,255,255,0.2) 0deg, #FF2E4D 90deg, #F59E0B 160deg, rgba(255,255,255,0.25) 240deg, #FF2E4D 320deg, rgba(255,255,255,0.2) 360deg)',
-          }}
+        <AutoPlayVideo
+          src={`/logo.mp4?slot=${variant}`}
+          poster="/logo-poster.png"
+          className="h-full w-full object-contain"
         />
-        <span className={`relative block h-full w-full overflow-hidden bg-white ${innerRadius}`}>
-          <video
-            ref={setVideoRef}
-            src={`/logo.mp4?slot=${variant}`}
-            poster="/logo-poster.png"
-            autoPlay
-            loop
-            muted
-            playsInline
-            disablePictureInPicture
-            preload="auto"
-            aria-hidden="true"
-            onLoadedData={(e) => tryPlay(e.currentTarget)}
-            onCanPlay={(e) => tryPlay(e.currentTarget)}
-            className="h-full w-full object-cover"
-          />
-        </span>
       </span>
-      <span className="sr-only">Perfect Pitch Foreva Publishing LLC</span>
+
+      {showText ? (
+        <span className="flex flex-col leading-tight">
+          <span className="font-serif text-lg sm:text-xl font-bold tracking-tight logo-text-luminous">
+            {variant === 'header' ? 'Perfect Pitch Foreva' : 'Perfect Pitch'}
+          </span>
+          <span className="font-mono text-[9px] sm:text-[10px] font-medium uppercase tracking-[0.22em] text-white/75 mt-0.5">
+            {variant === 'header'
+              ? 'MUSIC LICENSING · SYNC'
+              : 'FOREVA PUBLISHING · MUSIC LICENSING'}
+          </span>
+        </span>
+      ) : (
+        <span className="sr-only">Perfect Pitch Foreva Publishing LLC</span>
+      )}
     </span>
   );
 }

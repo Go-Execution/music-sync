@@ -15,23 +15,22 @@ const FOOTER_LINKS = [
 
 export default function Footer() {
   return (
-    <footer className="bg-espresso border-t border-white/10 text-white/75 py-10">
+    <footer className="relative z-30 bg-espresso border-t border-white/10 text-white/75 py-10">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-6">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6 pb-6 border-b border-white/10">
           {/* Brand Logo & Email */}
-          <div className="flex items-center gap-4">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-4">
             <button
               onClick={() => scrollToSection('hero')}
               className="group inline-flex text-left focus:outline-none flex-shrink-0"
               aria-label="Perfect Pitch Foreva home"
             >
-              <BrandLogo variant="header" />
+              <BrandLogo variant="footer" />
             </button>
-            <div className="space-y-0.5 text-xs">
-              <p className="font-semibold text-white">Perfect Pitch Foreva Publishing LLC</p>
+            <div className="space-y-0.5 text-xs sm:border-l sm:border-white/15 sm:pl-4">
               <a
                 href={`mailto:${CONTACT_EMAIL}`}
-                className="text-[#E4A83A] hover:underline block"
+                className="text-[#E4A83A] hover:underline block font-medium"
               >
                 {CONTACT_EMAIL}
               </a>

@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
+import { motion } from 'framer-motion';
 import { Play, Pause, Star, ExternalLink } from 'lucide-react';
 import { HERO_COVERS, DISCO_LINKS } from '@/data/catalogData';
 import { scrollToSection } from '@/lib/utils';
+import AutoPlayVideo from './AutoPlayVideo';
 
 type HeroProps = {
   isPlayingMusic: boolean;
@@ -23,22 +25,16 @@ export default function Hero({ isPlayingMusic, onToggleMusic, onSelectBriefTrack
   return (
     <section
       id="hero"
-      className="relative min-h-[86vh] w-full overflow-hidden bg-[#171411] flex flex-col justify-between"
+      className="relative z-10 min-h-[86vh] w-full overflow-hidden bg-[#171411] flex flex-col justify-between"
     >
       {/* 3 Rotating Moving California Video Covers */}
       <div className="absolute inset-0 z-0 overflow-hidden">
         {HERO_COVERS.map((cover, idx) => {
           const isActive = idx === activeCoverIdx;
           return (
-            <video
+            <AutoPlayVideo
               key={cover.id}
               src={cover.videoSrc}
-              autoPlay
-              loop
-              muted
-              playsInline
-              preload="auto"
-              aria-hidden="true"
               className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ${
                 isActive ? 'opacity-100' : 'opacity-0'
               }`}
@@ -53,7 +49,12 @@ export default function Hero({ isPlayingMusic, onToggleMusic, onSelectBriefTrack
 
       {/* Main Content */}
       <div className="relative z-10 mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16 pb-10">
-        <div className="max-w-2xl space-y-5">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.65, ease: 'easeOut' }}
+          className="max-w-2xl space-y-5"
+        >
           {/* Eyebrow Pill */}
           <div className="inline-flex items-center rounded-md border border-white/25 bg-[#171411]/65 px-3 py-1 backdrop-blur-md">
             <span className="font-mono text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.18em] text-[#E4A83A]">
@@ -87,7 +88,7 @@ export default function Hero({ isPlayingMusic, onToggleMusic, onSelectBriefTrack
               href={DISCO_LINKS.musicSelection}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-lg bg-[#E4A83A] px-5 py-3 text-sm font-bold text-[#171411] shadow-lg shadow-black/30 transition-all hover:bg-[#f0b94f] active:scale-95"
+              className="inline-flex items-center gap-2 rounded-lg bg-[#E4A83A] px-5 py-3 text-sm font-bold text-[#171411] shadow-lg shadow-black/30 transition-all hover:bg-[#f0b94f] hover:-translate-y-0.5 active:scale-95"
             >
               <Play className="h-3.5 w-3.5 fill-current" />
               <span>Listen on DISCO</span>
@@ -96,14 +97,14 @@ export default function Hero({ isPlayingMusic, onToggleMusic, onSelectBriefTrack
 
             <button
               onClick={() => scrollToSection('catalog')}
-              className="inline-flex items-center rounded-lg border border-white/30 bg-[#171411]/70 px-5 py-3 text-sm font-semibold text-white backdrop-blur-md transition-all hover:border-white/60 hover:bg-[#171411]/90"
+              className="inline-flex items-center rounded-lg border border-white/30 bg-[#171411]/70 px-5 py-3 text-sm font-semibold text-white backdrop-blur-md transition-all hover:border-white/60 hover:bg-[#171411]/90 hover:-translate-y-0.5"
             >
               Browse the Catalog
             </button>
 
             <button
               onClick={() => onSelectBriefTrack('Custom Sync Brief — Production Licensing')}
-              className="inline-flex items-center rounded-lg border border-white/30 bg-[#171411]/70 px-5 py-3 text-sm font-semibold text-white backdrop-blur-md transition-all hover:border-[#E4A83A] hover:text-[#E4A83A]"
+              className="inline-flex items-center rounded-lg border border-white/30 bg-[#171411]/70 px-5 py-3 text-sm font-semibold text-white backdrop-blur-md transition-all hover:border-[#E4A83A] hover:text-[#E4A83A] hover:-translate-y-0.5"
             >
               License for Your Production
             </button>
@@ -113,7 +114,7 @@ export default function Hero({ isPlayingMusic, onToggleMusic, onSelectBriefTrack
           <div className="pt-1">
             <button
               onClick={onToggleMusic}
-              className="inline-flex items-center gap-2.5 rounded-full bg-[#E4A83A] px-5 py-2.5 text-sm font-bold text-[#171411] shadow-xl shadow-[#E4A83A]/25 transition-all hover:bg-[#f0b94f] active:scale-95"
+              className="inline-flex items-center gap-2.5 rounded-full bg-[#E4A83A] px-5 py-2.5 text-sm font-bold text-[#171411] shadow-xl shadow-[#E4A83A]/25 transition-all hover:bg-[#f0b94f] hover:scale-[1.02] active:scale-95"
             >
               {isPlayingMusic ? (
                 <Pause className="h-4 w-4 fill-current" />
@@ -141,7 +142,7 @@ export default function Hero({ isPlayingMusic, onToggleMusic, onSelectBriefTrack
           <p className="text-xs sm:text-sm text-white/75 font-medium pt-1">
             Founded by Ray Tyus &nbsp;&bull;&nbsp; Brence Skinner — Co-Owner &amp; Music Producer
           </p>
-        </div>
+        </motion.div>
       </div>
 
       {/* Bottom Category Strip & Cover Switcher */}

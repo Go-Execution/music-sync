@@ -1,23 +1,20 @@
-import { useEffect, useRef } from 'react';
+import { motion } from 'framer-motion';
 import { Phone, Mail } from 'lucide-react';
+import AutoPlayVideo from './AutoPlayVideo';
 
 export default function About() {
-  const logoVideoRef = useRef<HTMLVideoElement | null>(null);
-
-  useEffect(() => {
-    const v = logoVideoRef.current;
-    if (!v) return;
-    v.defaultMuted = true;
-    v.muted = true;
-    v.play().catch(() => {});
-  }, []);
-
   return (
-    <section id="about" className="bg-sky-section py-16 sm:py-24 text-[#1A1714]">
+    <section id="about" className="relative z-10 bg-sky-section py-16 sm:py-24 text-[#1A1714]">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
           {/* Left Column: Editorial Story + 2x2 Pillar Cards */}
-          <div className="lg:col-span-7 space-y-6">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.55 }}
+            className="lg:col-span-7 space-y-6"
+          >
             <div>
               <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#1A4B7C] block mb-2">
                 ABOUT THE COMPANY
@@ -56,61 +53,56 @@ export default function About() {
 
             {/* 2x2 Value Pillar Cards */}
             <div className="grid gap-4 sm:grid-cols-2 pt-2">
-              <div className="rounded-xl bg-white/95 p-5 shadow-sm border border-white/80">
-                <h3 className="font-heading text-sm font-bold text-[#171411]">
-                  We own the masters
-                </h3>
-                <p className="mt-1.5 text-xs sm:text-sm text-[#4A453F] leading-relaxed">
-                  One-stop, flexible licensing — commercial, promotional, and multimedia uses, with
-                  stems and mixes available.
-                </p>
-              </div>
-
-              <div className="rounded-xl bg-white/95 p-5 shadow-sm border border-white/80">
-                <h3 className="font-heading text-sm font-bold text-[#171411]">
-                  Relationship-driven
-                </h3>
-                <p className="mt-1.5 text-xs sm:text-sm text-[#4A453F] leading-relaxed">
-                  Ongoing, personal outreach to independent film and licensing projects — not mass
-                  blasts.
-                </p>
-              </div>
-
-              <div className="rounded-xl bg-white/95 p-5 shadow-sm border border-white/80">
-                <h3 className="font-heading text-sm font-bold text-[#171411]">
-                  Los Angeles at heart
-                </h3>
-                <p className="mt-1.5 text-xs sm:text-sm text-[#4A453F] leading-relaxed">
-                  A signature collection of LA-themed music for city stories, tourism, and brand
-                  campaigns.
-                </p>
-              </div>
-
-              <div className="rounded-xl bg-white/95 p-5 shadow-sm border border-white/80">
-                <h3 className="font-heading text-sm font-bold text-[#171411]">
-                  Family &amp; animation
-                </h3>
-                <p className="mt-1.5 text-xs sm:text-sm text-[#4A453F] leading-relaxed">
-                  Music packages developed for animated co-productions in English and French.
-                </p>
-              </div>
+              {[
+                {
+                  title: 'We own the masters',
+                  body: 'One-stop, flexible licensing — commercial, promotional, and multimedia uses, with stems and mixes available.',
+                },
+                {
+                  title: 'Relationship-driven',
+                  body: 'Ongoing, personal outreach to independent film and licensing projects — not mass blasts.',
+                },
+                {
+                  title: 'Los Angeles at heart',
+                  body: 'A signature collection of LA-themed music for city stories, tourism, and brand campaigns.',
+                },
+                {
+                  title: 'Family & animation',
+                  body: 'Music packages developed for animated co-productions in English and French.',
+                },
+              ].map((card, i) => (
+                <motion.div
+                  key={card.title}
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.45, delay: i * 0.06 }}
+                  whileHover={{ y: -3 }}
+                  className="rounded-xl bg-white/95 p-5 shadow-sm border border-white/80 transition-shadow hover:shadow-md"
+                >
+                  <h3 className="font-heading text-sm font-bold text-[#171411]">{card.title}</h3>
+                  <p className="mt-1.5 text-xs sm:text-sm text-[#4A453F] leading-relaxed">
+                    {card.body}
+                  </p>
+                </motion.div>
+              ))}
             </div>
-          </div>
+          </motion.div>
 
           {/* Right Column: Large Brand Logo Showcase + Founder / Partner Cards */}
-          <div className="lg:col-span-5 space-y-4">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.55, delay: 0.1 }}
+            className="lg:col-span-5 space-y-4"
+          >
             {/* White Card with Animated Logo */}
             <div className="rounded-2xl bg-white p-6 sm:p-8 shadow-md border border-white flex items-center justify-center">
               <div className="w-full max-w-[300px] aspect-[960/794] overflow-hidden rounded-xl bg-white">
-                <video
-                  ref={logoVideoRef}
+                <AutoPlayVideo
                   src="/logo.mp4?slot=about"
                   poster="/logo-poster.png"
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
-                  preload="auto"
                   className="h-full w-full object-contain"
                 />
               </div>
@@ -118,7 +110,7 @@ export default function About() {
 
             {/* Founder & Partner Cards */}
             <div className="grid gap-3 sm:grid-cols-2">
-              <div className="rounded-xl bg-white/95 p-4 shadow-sm border border-white/80 space-y-2">
+              <div className="rounded-xl bg-white/95 p-4 shadow-sm border border-white/80 space-y-2 transition-transform hover:-translate-y-0.5">
                 <div>
                   <h3 className="font-heading text-sm font-bold text-[#171411]">Ray Tyus</h3>
                   <p className="text-xs text-[#4A453F] leading-snug mt-1">
@@ -141,7 +133,7 @@ export default function About() {
                 </div>
               </div>
 
-              <div className="rounded-xl bg-white/95 p-4 shadow-sm border border-white/80 space-y-2">
+              <div className="rounded-xl bg-white/95 p-4 shadow-sm border border-white/80 space-y-2 transition-transform hover:-translate-y-0.5">
                 <div>
                   <h3 className="font-heading text-sm font-bold text-[#171411]">Brence Skinner</h3>
                   <p className="text-xs text-[#4A453F] leading-snug mt-1">
@@ -165,7 +157,7 @@ export default function About() {
             </div>
 
             {/* Production & A&R Desk Pill */}
-            <div className="rounded-xl bg-white/80 px-4 py-3 border border-white/80 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div className="rounded-xl bg-white/85 px-4 py-3 border border-white/80 flex flex-wrap items-center justify-between gap-2 text-xs">
               <span className="font-semibold text-[#171411]">
                 Dekumpozed — Production &amp; A&amp;R
               </span>
@@ -176,7 +168,7 @@ export default function About() {
                 dekumpozedfrmnx@gmail.com
               </a>
             </div>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>

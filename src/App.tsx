@@ -9,6 +9,7 @@ import SupervisorsSection from '@/components/SupervisorsSection';
 import ProjectsAndProcess from '@/components/ProjectsAndProcess';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
+import FloatingMusicNotes from '@/components/FloatingMusicNotes';
 
 export default function App() {
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -54,6 +55,7 @@ export default function App() {
 
   return (
     <div className="relative min-h-screen bg-[#87CBF8] text-[#1A1714] overflow-x-hidden">
+      <FloatingMusicNotes />
       <Header isPlayingMusic={isPlayingMusic} onToggleMusic={handleToggleMusic} />
       <main>
         <Hero

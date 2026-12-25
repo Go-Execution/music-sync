@@ -99,8 +99,8 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     subtitle: 'JEREMIAH A.K.A. JOBY',
     description:
       'The other side of the same dream — packing up, heading west, and starting over in the sun. A natural fit for coming-of-age stories, road pictures, and relocation and lifestyle brands.',
-    mediaType: 'image',
-    mediaSrc: '/media/studio-console.jpg',
+    mediaType: 'video',
+    mediaSrc: '/media/move-to-california-video.mp4',
     audioLabel: '"Move To California" — Jeremiah a.k.a. Joby (DG Rough Mix)',
     audioSrc: '/media/move-to-california.mp3',
     listenLabel: 'Listen — Multi-Genre Catalog',
@@ -129,9 +129,8 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     title: 'Catalog Samplers for Film & TV',
     description:
       'Curated selections from the wider catalog, assembled for independent film pitches and supervisor briefs — organized by mood and scene, with stems and mixes available on request.',
-    mediaType: 'image',
-    mediaSrc:
-      'https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=1000&q=80',
+    mediaType: 'video',
+    mediaSrc: '/media/film-set-loop.mp4',
     listenLabel: 'Listen — Film / TV / Score',
     listenUrl: DISCO_LINKS.filmTvScore,
     requestLabel: 'Request a sampler →',

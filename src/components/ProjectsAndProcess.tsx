@@ -1,5 +1,7 @@
+import { motion } from 'framer-motion';
 import { ExternalLink } from 'lucide-react';
 import { DISCO_LINKS, LICENSING_STEPS } from '@/data/catalogData';
+import AutoPlayVideo from './AutoPlayVideo';
 
 type ProjectsAndProcessProps = {
   onSelectBriefTrack: (trackName: string) => void;
@@ -7,19 +9,20 @@ type ProjectsAndProcessProps = {
 
 export default function ProjectsAndProcess({ onSelectBriefTrack }: ProjectsAndProcessProps) {
   return (
-    <section id="projects" className="bg-sky-section py-16 sm:py-24 text-[#1A1714]">
+    <section id="projects" className="relative z-10 bg-sky-section py-16 sm:py-24 text-[#1A1714]">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-12">
         {/* Card 1: Me And Mr Mouse — "The Socks Thief" */}
-        <article className="overflow-hidden rounded-2xl bg-white shadow-md border border-white/80">
+        <motion.article
+          initial={{ opacity: 0, y: 28 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.55 }}
+          className="overflow-hidden rounded-2xl bg-white shadow-md border border-white/80"
+        >
           <div className="grid lg:grid-cols-12">
             <div className="lg:col-span-5 bg-[#FAF8F4] relative min-h-[260px]">
-              <video
-                src="/media/mr-mouse.mp4"
-                autoPlay
-                loop
-                muted
-                playsInline
-                preload="auto"
+              <AutoPlayVideo
+                src="/media/mr-mouse.mp4?slot=project"
                 className="h-full w-full object-cover"
               />
             </div>
@@ -76,10 +79,17 @@ export default function ProjectsAndProcess({ onSelectBriefTrack }: ProjectsAndPr
               </div>
             </div>
           </div>
-        </article>
+        </motion.article>
 
         {/* Card 2: For Songwriters */}
-        <article className="max-w-xl rounded-2xl bg-white p-6 sm:p-8 shadow-md border border-white/80 space-y-3">
+        <motion.article
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.5 }}
+          whileHover={{ y: -3 }}
+          className="max-w-xl rounded-2xl bg-white p-6 sm:p-8 shadow-md border border-white/80 space-y-3 transition-shadow hover:shadow-lg"
+        >
           <h3 className="font-serif text-2xl font-bold text-[#171411]">For Songwriters</h3>
           <p className="text-sm text-[#3A3631] leading-relaxed">
             Writing songs with a screen in mind? We&apos;re interested in writers whose work could
@@ -90,31 +100,41 @@ export default function ProjectsAndProcess({ onSelectBriefTrack }: ProjectsAndPr
             Introduce yourself and your catalog through the brief builder below, and tell us where
             you hear your songs playing.
           </p>
-        </article>
+        </motion.article>
 
         {/* How Licensing Works — 4 Step Cards */}
         <div className="pt-4 space-y-6">
-          <div>
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.5 }}
+          >
             <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#1A4B7C] block mb-2">
               HOW LICENSING WORKS
             </span>
             <h2 className="font-serif text-3xl sm:text-5xl font-bold text-[#171411] leading-tight">
               From brief to cleared track
             </h2>
-          </div>
+          </motion.div>
 
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {LICENSING_STEPS.map((step) => (
-              <div
+            {LICENSING_STEPS.map((step, idx) => (
+              <motion.div
                 key={step.num}
-                className="rounded-2xl bg-white p-6 shadow-sm border border-white/80 space-y-2.5"
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.45, delay: idx * 0.08 }}
+                whileHover={{ y: -4 }}
+                className="rounded-2xl bg-white p-6 shadow-sm border border-white/80 space-y-2.5 transition-shadow hover:shadow-lg"
               >
                 <span className="font-serif text-3xl font-bold text-[#C8841E] block">
                   {step.num}
                 </span>
                 <h3 className="font-heading text-base font-bold text-[#171411]">{step.title}</h3>
                 <p className="text-xs sm:text-sm text-[#4A453F] leading-relaxed">{step.body}</p>
-              </div>
+              </motion.div>
             ))}
           </div>
         </div>

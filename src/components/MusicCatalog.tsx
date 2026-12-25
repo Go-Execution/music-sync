@@ -1,10 +1,12 @@
 import { useState } from 'react';
+import { motion } from 'framer-motion';
 import { Play, Pause, Star, ExternalLink } from 'lucide-react';
 import {
   CATALOG_ITEMS,
   DISCO_CATALOG_GRID,
   type CatalogCategory,
 } from '@/data/catalogData';
+import AutoPlayVideo from './AutoPlayVideo';
 
 const CATEGORIES: CatalogCategory[] = [
   'All',
@@ -32,10 +34,16 @@ export default function MusicCatalog({
       : CATALOG_ITEMS.filter((item) => item.category === activeCategory);
 
   return (
-    <section id="catalog" className="bg-sky-section py-16 sm:py-24 text-[#1A1714]">
+    <section id="catalog" className="relative z-10 bg-sky-section py-16 sm:py-24 text-[#1A1714]">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="max-w-2xl">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.55 }}
+          className="max-w-2xl"
+        >
           <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#1A4B7C] block mb-2">
             FEATURED CATALOG
           </span>
@@ -47,7 +55,7 @@ export default function MusicCatalog({
             production needs, then send a brief — listening links and licensing terms follow from
             there.
           </p>
-        </div>
+        </motion.div>
 
         {/* Filter Pills */}
         <div className="mt-7 flex flex-wrap items-center gap-2">
@@ -59,7 +67,7 @@ export default function MusicCatalog({
                 onClick={() => setActiveCategory(cat)}
                 className={`rounded-full px-4 py-2 text-xs sm:text-sm font-semibold transition-all ${
                   active
-                    ? 'bg-[#171411] text-white shadow-md'
+                    ? 'bg-[#171411] text-white shadow-md scale-[1.02]'
                     : 'bg-white/90 text-[#1A1714] hover:bg-white'
                 }`}
               >
@@ -71,21 +79,21 @@ export default function MusicCatalog({
 
         {/* 2x2 Signature Catalog Grid */}
         <div className="mt-8 grid gap-6 md:grid-cols-2">
-          {filteredItems.map((item) => (
-            <article
+          {filteredItems.map((item, idx) => (
+            <motion.article
               key={item.id}
-              className="flex flex-col overflow-hidden rounded-2xl bg-white shadow-md border border-white/80 transition-transform duration-300 hover:-translate-y-0.5"
+              initial={{ opacity: 0, y: 28 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.55, delay: (idx % 2) * 0.08 }}
+              whileHover={{ y: -4 }}
+              className="flex flex-col overflow-hidden rounded-2xl bg-white shadow-md border border-white/80 transition-shadow duration-300 hover:shadow-xl"
             >
               {/* Card Media */}
               <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#171411]">
                 {item.mediaType === 'video' ? (
-                  <video
+                  <AutoPlayVideo
                     src={item.mediaSrc}
-                    autoPlay
-                    loop
-                    muted
-                    playsInline
-                    preload="auto"
                     className="h-full w-full object-cover"
                   />
                 ) : (
@@ -100,7 +108,7 @@ export default function MusicCatalog({
                 {item.id === 'film-tv-samplers' && (
                   <button
                     onClick={onToggleMusic}
-                    className="absolute bottom-3 right-3 inline-flex items-center gap-2 rounded-full bg-[#E4A83A] px-4 py-2 text-xs font-bold text-[#171411] shadow-lg transition-all hover:bg-[#f0b94f]"
+                    className="absolute bottom-3 right-3 inline-flex items-center gap-2 rounded-full bg-[#E4A83A] px-4 py-2 text-xs font-bold text-[#171411] shadow-lg transition-all hover:bg-[#f0b94f] active:scale-95"
                   >
                     {isPlayingMusic ? (
                       <Pause className="h-3.5 w-3.5 fill-current" />
@@ -181,12 +189,18 @@ export default function MusicCatalog({
                   </div>
                 </div>
               </div>
-            </article>
+            </motion.article>
           ))}
         </div>
 
         {/* 100% Human-Made Music Banner */}
-        <div className="mt-8 rounded-xl border border-[#E4A83A]/60 bg-[#FFFDF7] p-4 sm:p-5 shadow-sm flex items-start gap-3">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.5 }}
+          className="mt-8 rounded-xl border border-[#E4A83A]/60 bg-[#FFFDF7] p-4 sm:p-5 shadow-sm flex items-start gap-3"
+        >
           <Star className="h-5 w-5 text-[#E4A83A] fill-[#E4A83A] flex-shrink-0 mt-0.5" />
           <p className="text-xs sm:text-sm text-[#2B2621] leading-relaxed">
             <strong className="font-bold text-[#171411]">
@@ -197,7 +211,7 @@ export default function MusicCatalog({
             <strong className="font-semibold text-[#171411]">we own our masters</strong>, so
             clearing a track is one direct conversation.
           </p>
-        </div>
+        </motion.div>
 
         <p className="mt-5 text-xs sm:text-sm text-[#1E2A36]">
           Looking for something specific — a mood, an era, a lyric theme? Tell us the scene in the
@@ -205,7 +219,13 @@ export default function MusicCatalog({
         </p>
 
         {/* Dark Espresso DISCO Catalog Panel */}
-        <div className="mt-6 rounded-2xl bg-[#1C1814] p-6 sm:p-8 text-white shadow-xl border border-white/10">
+        <motion.div
+          initial={{ opacity: 0, y: 26 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.55 }}
+          className="mt-6 rounded-2xl bg-[#1C1814] p-6 sm:p-8 text-white shadow-xl border border-white/10"
+        >
           <div className="mb-5">
             <h3 className="font-serif text-xl sm:text-2xl font-bold text-white">
               Listen — DISCO Catalog
@@ -223,7 +243,7 @@ export default function MusicCatalog({
                 href={entry.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center justify-between gap-3 rounded-xl border border-white/15 bg-white/[0.04] px-4 py-3.5 transition-all hover:border-[#E4A83A]/70 hover:bg-white/[0.08]"
+                className="group flex items-center justify-between gap-3 rounded-xl border border-white/15 bg-white/[0.04] px-4 py-3.5 transition-all hover:border-[#E4A83A]/70 hover:bg-white/[0.08] hover:translate-x-0.5"
               >
                 <span className="text-xs sm:text-sm font-semibold text-white/95 group-hover:text-white">
                   {entry.label}
@@ -234,7 +254,7 @@ export default function MusicCatalog({
               </a>
             ))}
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

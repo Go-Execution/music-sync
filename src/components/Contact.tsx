@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { motion } from 'framer-motion';
 import { Mail, Copy, Check, Download } from 'lucide-react';
 import { CONTACT_EMAIL } from '@/data/catalogData';
+import AutoPlayVideo from './AutoPlayVideo';
 
 const INQUIRY_REASONS = [
   'Licensing a track for a production',
@@ -28,7 +30,6 @@ type ContactProps = {
 
 export default function Contact({ preselectedTrackName }: ContactProps) {
   const sectionRef = useRef<HTMLElement>(null);
-  const neonVideoRef = useRef<HTMLVideoElement | null>(null);
 
   const [reason, setReason] = useState(INQUIRY_REASONS[0]);
   const [trackOrPackage, setTrackOrPackage] = useState(TRACK_PACKAGES[0]);
@@ -36,14 +37,6 @@ export default function Contact({ preselectedTrackName }: ContactProps) {
   const [sceneDetails, setSceneDetails] = useState('');
   const [senderInfo, setSenderInfo] = useState('');
   const [copied, setCopied] = useState(false);
-
-  useEffect(() => {
-    const v = neonVideoRef.current;
-    if (!v) return;
-    v.defaultMuted = true;
-    v.muted = true;
-    v.play().catch(() => {});
-  }, []);
 
   useEffect(() => {
     if (!preselectedTrackName) return;
@@ -113,11 +106,17 @@ export default function Contact({ preselectedTrackName }: ContactProps) {
     <section
       id="contact"
       ref={sectionRef}
-      className="bg-ice-section py-16 sm:py-24 text-[#1A1714] border-t border-[#C9E3F8]"
+      className="relative z-10 bg-ice-section py-16 sm:py-24 text-[#1A1714] border-t border-[#C9E3F8]"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="max-w-2xl">
+        <motion.div
+          initial={{ opacity: 0, y: 22 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.55 }}
+          className="max-w-2xl"
+        >
           <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#1A4B7C] block mb-2">
             START A CONVERSATION
           </span>
@@ -135,23 +134,23 @@ export default function Contact({ preselectedTrackName }: ContactProps) {
             </a>
             .
           </p>
-        </div>
+        </motion.div>
 
-        {/* Centered Animated Neon Logo Badge (Matching Video Walkthrough) */}
-        <div className="my-8 flex justify-center">
-          <div className="w-48 sm:w-56 aspect-[4/3] overflow-hidden rounded-2xl bg-black shadow-2xl ring-1 ring-black/15">
-            <video
-              ref={neonVideoRef}
+        {/* Centered Animated Neon Logo Badge */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.94 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.5 }}
+          className="my-8 flex justify-center"
+        >
+          <div className="w-52 sm:w-64 aspect-[4/3] overflow-hidden rounded-2xl bg-black shadow-2xl ring-1 ring-black/15">
+            <AutoPlayVideo
               src="/media/logo-neon.mp4"
-              autoPlay
-              loop
-              muted
-              playsInline
-              preload="auto"
               className="h-full w-full object-cover"
             />
           </div>
-        </div>
+        </motion.div>
 
         {/* Two-Column Interactive Brief Builder */}
         <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
